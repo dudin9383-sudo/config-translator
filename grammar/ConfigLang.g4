@@ -8,7 +8,7 @@ statement   : constDecl
 
 constDecl   : ID ASSIGN value SEMI ;
 
-exprStmt    : EVAL expr EVAL SEMI ;
+exprStmt    : evalExpr SEMI ;
 
 value       : NUMBER
             | STRING
@@ -23,7 +23,9 @@ dict        : LBRACE (pair (COMMA pair)*)? RBRACE ;
 
 pair        : ID ARROW value ;
 
-evalExpr    : PIPE evalItem+ PIPE ;
+evalExpr    : EVAL? PIPE evalBody PIPE ;
+
+evalBody    : evalItem+ ;
 
 evalItem    : ID
             | NUMBER
@@ -35,6 +37,7 @@ evalItem    : ID
 
 LIST        : 'list' ;
 REM         : 'REM' ~[\r\n]* -> skip ;
+EVAL        : 'eval' ;
 ID          : [a-zA-Z][_a-zA-Z0-9]* ;
 NUMBER      : [0-9]+ '.' [0-9]* ;
 STRING      : '[[' (~']' | ']' ~']')* ']]' ;
@@ -51,6 +54,5 @@ PLUS        : '+' ;
 MINUS       : '-' ;
 STAR        : '*' ;
 MOD         : 'mod' ;
-EVAL        : 'eval' ;
 
 WS          : [ \t\r\n]+ -> skip ;
