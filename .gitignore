@@ -24,3 +24,9 @@ CMakeCache.txt
 CMakeFiles/
 cmake_install.cmake
 Makefile.cmake
+
+antlr-*.jar
+generated/
+*.exe
+tests/catch2/
+out.json
